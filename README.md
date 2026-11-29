@@ -1,72 +1,88 @@
 # Email Spam Classification
 
-A machine-learning project that classifies email or message text as **spam** or **ham (not spam)** using natural-language preprocessing and classical ML models.
+A machine-learning project that explores classification of text messages as **spam** or **ham (not spam)** using text preprocessing and classical machine-learning models.
 
 ## Project overview
 
-This repository explores a text-classification workflow, including:
+The notebook covers:
 - Text cleaning and normalization
 - Tokenization, stop-word removal, and stemming with NLTK
-- Exploratory data analysis
-- Text feature extraction
-- Model training and evaluation
-- Classifying user-provided text
+- Exploratory data analysis and class distribution
+- Bag-of-Words and TF-IDF feature extraction
+- Training and evaluation of Naive Bayes and Decision Tree classifiers
 
-The notebook documents experiments with Multinomial Naive Bayes and Decision Tree classification. Check the notebook for the exact preprocessing and evaluation implementation.
+The dataset contains the `Category` and `Message` columns. The notebook removes duplicate records before analysis.
 
 ## Repository contents
 
 | File | Purpose |
 |---|---|
 | `email_clf.ipynb` | Data exploration, preprocessing, model experiments, and evaluation |
-| `dataset.csv` | Labeled email dataset used by the notebook |
+| `dataset.csv` | Labeled message dataset |
+| `requirements.txt` | Python dependencies |
 
-## Getting started
+## Setup
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/JavedKhaan/Email-Spam-Filter.git
-   cd Email-Spam-Filter
-   ```
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   ```
-   On Windows:
-   ```powershell
-   .venv\\Scripts\\Activate.ps1
-   ```
-   On macOS/Linux:
-   ```bash
-   source .venv/bin/activate
-   ```
-3. Install the notebook dependencies:
-   ```bash
-   pip install jupyter pandas numpy matplotlib seaborn scikit-learn nltk
-   ```
-4. Start Jupyter:
-   ```bash
-   jupyter notebook
-   ```
-5. Open `email_clf.ipynb` and run the cells.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/JavedKhaan/Email-Spam-Filter.git
+cd Email-Spam-Filter
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Download the NLTK resources used by the notebook
+
+```bash
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords')"
+```
+
+### 5. Run the notebook
+
+```bash
+jupyter notebook
+```
+
+Open `email_clf.ipynb` and run the cells in order.
 
 ## Evaluation
 
-The project README describes accuracy, precision, and confusion-matrix evaluation. Refer to the notebook outputs for the actual measured results; no performance figures are claimed here.
+The notebook evaluates multiple classifiers and prints classification reports and confusion matrices. Use the notebook's executed outputs for the measured results; this README does not claim unverified performance figures.
 
-## Current limitations
+## Known technical improvement
 
-- The workflow is notebook-based rather than a packaged application or API.
-- Dependency versions are not yet pinned in a requirements file.
-- A reproducible train/test split, saved inference pipeline, and automated tests would improve maintainability.
+For a leakage-free evaluation, text vectorization and any feature scaling should be fitted on the training split only. A production-ready version should place preprocessing and the classifier inside a scikit-learn Pipeline, then evaluate that complete pipeline on a held-out test set.
 
-## Next improvements
+## Future improvements
 
-- Add a pinned `requirements.txt`
-- Save preprocessing and model steps in one reusable pipeline
-- Report precision, recall, F1-score, and a confusion matrix
-- Add a small command-line or API inference interface
-- Add tests for preprocessing and prediction
+- Refactor preprocessing and classification into a reusable scikit-learn Pipeline
+- Add a reproducible train/test split with stratification
+- Report precision, recall, F1-score, and confusion matrix
+- Add a command-line or web interface for new-message prediction
+- Add automated tests
 
 ## License
 
