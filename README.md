@@ -1,48 +1,73 @@
-# Email Classification Project
+# Email Spam Classification
 
-## Introduction
+A machine-learning project that classifies email or message text as **spam** or **ham (not spam)** using natural-language preprocessing and classical ML models.
 
-This project involves building a machine learning model to classify emails as either spam or not spam. The model is trained using a dataset of labeled emails, and various natural language processing (NLP) techniques are applied for feature extraction and preprocessing. The project utilizes the Naive Bayes algorithm, specifically the Multinomial Naive Bayes variant, Decision Tree Classification for classification.
+## Project overview
 
-## Dataset
+This repository explores a text-classification workflow, including:
+- Text cleaning and normalization
+- Tokenization, stop-word removal, and stemming with NLTK
+- Exploratory data analysis
+- Text feature extraction
+- Model training and evaluation
+- Classifying user-provided text
 
-The dataset used in this project contains labeled emails, where each email is tagged as either "ham" (not spam) or "spam." The dataset is assumed to be preprocessed and cleaned.
+The notebook documents experiments with Multinomial Naive Bayes and Decision Tree classification. Check the notebook for the exact preprocessing and evaluation implementation.
 
-## Data Preprocessing
+## Repository contents
 
-### Text Preprocessing
+| File | Purpose |
+|---|---|
+| `email_clf.ipynb` | Data exploration, preprocessing, model experiments, and evaluation |
+| `dataset.csv` | Labeled email dataset used by the notebook |
 
-- The email text undergoes several preprocessing steps:
-  - Conversion to lowercase
-  - Tokenization using NLTK
-  - Removal of non-alphanumeric characters and stopwords
-  - Stemming using the Porter Stemmer
+## Getting started
 
-## Exploratory Data Analysis (EDA)
-
-- EDA is performed to gain insights into the dataset's characteristics.
-- Visualizations include pie charts of email categories (spam vs. not spam) and histograms of various text-related features.
-
-## Model Training
-
-- The Multinomial Naive Bayes algorithm is chosen for classification.
-- Features are scaled using Min-Max scaling.
-- The model is trained on the preprocessed and scaled data.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/JavedKhaan/Email-Spam-Filter.git
+   cd Email-Spam-Filter
+   ```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv .venv
+   ```
+   On Windows:
+   ```powershell
+   .venv\\Scripts\\Activate.ps1
+   ```
+   On macOS/Linux:
+   ```bash
+   source .venv/bin/activate
+   ```
+3. Install the notebook dependencies:
+   ```bash
+   pip install jupyter pandas numpy matplotlib seaborn scikit-learn nltk
+   ```
+4. Start Jupyter:
+   ```bash
+   jupyter notebook
+   ```
+5. Open `email_clf.ipynb` and run the cells.
 
 ## Evaluation
 
-- Model performance is evaluated using accuracy, precision, confusion matrix, and other relevant metrics.
-- Separate evaluations are conducted for each category (spam and not spam).
-- Visualizations, such as histograms, are used to analyze feature distributions.
+The project README describes accuracy, precision, and confusion-matrix evaluation. Refer to the notebook outputs for the actual measured results; no performance figures are claimed here.
 
-## Usage
+## Current limitations
 
-- A function is defined to classify new emails or sentences using the trained model.
-- The user is prompted to input an email or sentence, and the model classifies it as spam or not spam.
-- The input undergoes the same preprocessing steps as the training data before classification.
+- The workflow is notebook-based rather than a packaged application or API.
+- Dependency versions are not yet pinned in a requirements file.
+- A reproducible train/test split, saved inference pipeline, and automated tests would improve maintainability.
 
-## Conclusion
+## Next improvements
 
-This email classification project demonstrates the application of NLP techniques and the Multinomial Naive Bayes algorithm for binary classification. The project covers aspects of data preprocessing, exploratory data analysis, model training, evaluation, and practical usage.
+- Add a pinned `requirements.txt`
+- Save preprocessing and model steps in one reusable pipeline
+- Report precision, recall, F1-score, and a confusion matrix
+- Add a small command-line or API inference interface
+- Add tests for preprocessing and prediction
 
+## License
 
+No license file is currently provided. Contact the repository owner before reusing this code.
