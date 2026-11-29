@@ -6,3 +6,6 @@ scikit-learn
 nltk
 wordcloud
 jupyter
+prettytable
+streamlit
+joblib
